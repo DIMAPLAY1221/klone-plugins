@@ -116,5 +116,14 @@ module.exports = {
 
 ## 5. Debugging & Reloading
 
-After editing `manifest.json` or `index.js`, you don't need to restart the entire launcher: open **Settings -> Plugins** and click **Reload**.  
+After editing `manifest.json` or `index.js`, you don't need to restart the entire launcher: open **Settings -> Plugins** and click **Reload** (or the reload icon on the plugin card).  
 If **Developer Mode** is enabled in settings, a **Debug** button appears with live plugin logs and a JS console.
+
+## 6. Publishing Your Plugin to the Catalog
+
+To make your plugin available in **Settings -> Plugins -> Catalog**:
+1. **Fork** the [klone-plugins](https://github.com/DIMAPLAY1221/klone-plugins/fork) repository.
+2. Add your plugin folder `plugins/<your-plugin-id>/` containing `manifest.json` and `index.js`.
+3. Add an entry for your plugin in `registry.json` at the root of the repository (`id`, `name`, `version`, `author`, `description`).
+4. Open a **Pull Request** to the main repository and confirm that you agree with `PLUGIN_RULES.md`.
+5. Once reviewed and merged, your plugin will appear in the launcher's catalog for everyone.
