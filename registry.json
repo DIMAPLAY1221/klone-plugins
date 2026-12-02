@@ -1,0 +1,9 @@
+[
+  {
+    "id": "example-plugin",
+    "name": "Example",
+    "version": "1.0.0",
+    "author": "Klone",
+    "description": "Demo plugin."
+  }
+]
