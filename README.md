@@ -1,2 +1,120 @@
-# klone-plugins
-Official page for approved plugins for Klone Launcher
+# Klone Launcher Plugin Development Guide
+
+Plugins in Klone Launcher are standalone JavaScript scripts that extend the launcher: add custom tabs, react to events, show notifications, and store their own settings.
+
+## 1. Where Plugins Are Stored
+
+The plugins folder is located in the application data directory (`%APPDATA%/klone-launcher/plugins` or `userData/plugins`).  
+You can open it directly from the launcher: **Settings -> Plugins -> Plugins Folder**.
+
+Each plugin is a separate folder inside `plugins/` containing two required files:
+
+```text
+plugins/
+  my-plugin/
+    manifest.json
+    index.js
+```
+
+## 2. `manifest.json` Format
+
+`manifest.json` describes plugin metadata and its settings schema (the launcher renders them automatically in the **Plugins** section):
+
+```json
+{
+  "id": "my-plugin",
+  "name": "My Plugin",
+  "version": "1.0.0",
+  "author": "YourName",
+  "description": "Short description of what the plugin does.",
+  "requiresRestart": false,
+  "settings": [
+    {
+      "key": "greeting",
+      "label": "Greeting text",
+      "type": "text",
+      "default": "Hello from plugin!"
+    },
+    {
+      "key": "notifyOnStart",
+      "label": "Show notification on enable",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}
+```
+
+Supported field types in `settings`:
+- `"text"` — text input.
+- `"boolean"` — toggle switch.
+
+## 3. Entry Point `index.js`
+
+`index.js` must export an object with `onEnable(api)` and `onDisable()` methods:
+
+```js
+module.exports = {
+  onEnable(api) {
+    // Called when the plugin is enabled or when the launcher starts
+    api.notify('Plugin enabled!', 'success');
+  },
+
+  onDisable() {
+    // Called when the plugin is disabled
+  }
+};
+```
+
+## 4. `KloneAPI` Reference (`api`)
+
+When `onEnable(api)` is called, the plugin receives an `api` object with the following methods:
+
+### Notifications
+- `api.notify(message, type?)` — show a toast notification in the launcher. `type`: `'success'` (default) or `'error'`.
+
+### Events
+- `api.on(eventName, callback)` — subscribe to a launcher event. Subscriptions are cleaned up automatically when the plugin is disabled.
+  - `'tab:change'` — sidebar tab switched (`callback(tabKey)`).
+
+### Plugin Settings Storage
+- `api.storage.get(key, defaultValue)` — get a plugin setting value.
+- `api.storage.set(key, value)` — save a plugin setting value.
+
+### Versions & Navigation
+- `api.getVersions()` — returns an array of installed versions.
+- `api.launchVersion(versionId)` — launches the specified version (returns a `Promise`).
+- `api.getActiveTab()` — returns the key of the currently active tab.
+
+### Adding a Custom Tab
+- `api.registerTab({ id, title, render })` — adds a new tab to the launcher sidebar.
+  - `id`: unique tab identifier within the plugin.
+  - `title`: label in the sidebar.
+  - `render`: function `() => string` returning HTML markup for the tab content.
+
+Example plugin with a custom tab:
+
+```js
+module.exports = {
+  onEnable(api) {
+    api.registerTab({
+      id: 'hello-tab',
+      title: 'My Tab',
+      render: () => `
+        <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-6">
+          <h2 class="text-xl font-bold text-white">Hello from plugin!</h2>
+          <p class="mt-2 text-sm text-slate-400">
+            Installed versions: ${api.getVersions().length}
+          </p>
+        </div>
+      `
+    });
+  },
+  onDisable() {}
+};
+```
+
+## 5. Debugging & Reloading
+
+After editing `manifest.json` or `index.js`, you don't need to restart the entire launcher: open **Settings -> Plugins** and click **Reload**.  
+If **Developer Mode** is enabled in settings, a **Debug** button appears with live plugin logs and a JS console.
