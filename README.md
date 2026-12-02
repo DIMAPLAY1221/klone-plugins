@@ -76,6 +76,8 @@ When `onEnable(api)` is called, the plugin receives an `api` object with the fol
 ### Events
 - `api.on(eventName, callback)` — subscribe to a launcher event. Subscriptions are cleaned up automatically when the plugin is disabled.
   - `'tab:change'` — sidebar tab switched (`callback(tabKey)`).
+  - `'game:launch'` — Minecraft launch started (`callback(job)`).
+  - `'game:exit'` — Minecraft process exited (`callback(job)`).
 
 ### Plugin Settings Storage
 - `api.storage.get(key, defaultValue)` — get a plugin setting value.
@@ -85,6 +87,12 @@ When `onEnable(api)` is called, the plugin receives an `api` object with the fol
 - `api.getVersions()` — returns an array of installed versions.
 - `api.launchVersion(versionId)` — launches the specified version (returns a `Promise`).
 - `api.getActiveTab()` — returns the key of the currently active tab.
+
+### Adding a Custom Hotkey Action
+- `api.registerAction({ id, label, run })` — registers an action that users can bind to a hotkey in **Settings -> Hotkeys** (under the **Plugin** tab).
+  - `id`: unique action identifier within the plugin.
+  - `label`: display name shown in the hotkeys list.
+  - `run`: function called when the hotkey is pressed.
 
 ### Adding a Custom Tab
 - `api.registerTab({ id, title, render })` — adds a new tab to the launcher sidebar.
