@@ -1,0 +1,21 @@
+{
+  "id": "example-plugin",
+  "name": "Пример",
+  "version": "1.0.0",
+  "author": "Klone",
+  "description": "Демонстрационный плагин. Показывает уведомление при включении и добавляет простую настройку.",
+  "settings": [
+    {
+      "key": "greeting",
+      "label": "Текст приветствия",
+      "type": "text",
+      "default": "Плагин «Пример» активен!"
+    },
+    {
+      "key": "notifyOnStart",
+      "label": "Показывать уведомление при включении",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}
