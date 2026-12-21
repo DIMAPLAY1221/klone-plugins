@@ -1,0 +1,7 @@
+{
+  "name": "Example",
+  "description": "Demo plugin. Shows a notification on enable and adds a simple setting.",
+  "greeting": "Example plugin is active!",
+  "setting.greeting": "Greeting text",
+  "setting.notifyOnStart": "Show notification on enable"
+}
