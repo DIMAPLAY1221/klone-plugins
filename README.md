@@ -100,6 +100,35 @@ When `onEnable(api)` is called, the plugin receives an `api` object with the fol
   - `title`: label in the sidebar.
   - `render`: function `() => string` returning HTML markup for the tab content.
 
+### Plugin Localization (`locales/*.json`)
+Plugins can provide their own translations by placing JSON files in a `locales/` folder inside the plugin directory:
+
+```text
+plugins/
+  my-plugin/
+    manifest.json
+    index.js
+    locales/
+      en.json
+      ru.json
+      uk.json
+```
+
+Example `locales/en.json`:
+```json
+{
+  "name": "My Plugin",
+  "description": "Short description shown in the launcher.",
+  "greeting": "Hello from plugin!"
+}
+```
+
+When the user switches the launcher language, the launcher automatically uses the matching file from `locales/` for plugin UI metadata (such as `description`). Inside `index.js`, use:
+- `api.t(key, fallback?)` — returns the translated string for the active launcher language (falls back to `en`, then `ru`, then `fallback` or `key`).
+- `api.getLang()` — returns the current launcher language code (e.g. `'en'`, `'ru'`, `'uk'`).
+
+Plugins can only read their own translations and the active language code; they cannot change the launcher's language.
+
 Example plugin with a custom tab:
 
 ```js
